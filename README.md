@@ -18,22 +18,47 @@ with a particular title.
 [changelog]: https://github.com/ValveSoftware/Proton/wiki/Changelog
 
 
+PUBG Linux compatibility status
+-------------------------------
+
+This branch contains the Proton/Wine build used to run PUBG: BATTLEGROUNDS
+through an ordinary Steam launch on Linux.
+
+This build's Proton source is at
+<https://github.com/AlienX2001/Proton/tree/pubg-spawn-battleye>.
+
+**Working status:**
+
+- A clean full Proton build from this branch completes with the pinned SteamRT4
+  SDK and passes fresh-prefix `wine` / `proton run` smoke tests.
+- PUBG launches through Steam and reaches the main menu/lobby.
+- EULA acceptance and character creation work.
+- Matchmaking reaches the spawn island with HUD, minimap, players, and countdown.
+
+**Current blocker:**
+
+- Shortly after reaching the spawn island, the game reports
+  `[25] BattlEye: Client not responding 2612.1.2 - 5E6E32`.
+- Test accounts were banned after the failure; in-match gameplay is not yet
+  usable.
+
+
 Obtaining Proton sources
 ------------------------
 
-Acquire Proton's source by cloning <https://github.com/ValveSoftware/Proton>
-and checking out the branch you desire.
+Acquire this build's source by cloning <https://github.com/AlienX2001/Proton>
+and checking out the `pubg-spawn-battleye` branch.
 
-You can clone the latest Proton to your system with this command:
+You can clone this build to your system with this command:
 
 ```bash
-git clone --recurse-submodules https://github.com/ValveSoftware/Proton.git proton
+git clone --recurse-submodules --branch pubg-spawn-battleye https://github.com/AlienX2001/Proton.git proton
 ```
 
 Be sure to update submodules when switching between branches:
 
 ```bash
-git checkout experimental_6.3
+git checkout pubg-spawn-battleye
 git submodule update --init --recursive
 ```
 
